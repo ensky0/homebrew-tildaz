@@ -1,6 +1,6 @@
 cask "tildaz" do
-  version "0.10.7"
-  sha256 "9085f065f154f0579ffa314e35de6273b5640725acfd7e8cf7fbd959a603cdc6"
+  version "0.11.2"
+  sha256 "190a5d131f7fce5e317ccea6ed4bad37fb315879cc8a6c6152cb243a4cea5f54"
 
   url "https://github.com/ensky0/tildaz/releases/download/v#{version}/tildaz-v#{version}-macos.dmg"
   name "TildaZ"
@@ -16,11 +16,14 @@ cask "tildaz" do
 
   app "TildaZ.app"
 
-  uninstall launchctl: "me.ensky0.tildaz",
-            quit:      "me.ensky0.tildaz"
+  # me.ensky0.tildaz is the app ID before v0.11.0 (#903).
+  uninstall launchctl: ["dev.tildaz", "me.ensky0.tildaz"],
+            quit:      "dev.tildaz"
 
   zap trash: [
     "~/.config/tildaz",
+    "~/Library/Caches/tildaz",
+    "~/Library/LaunchAgents/dev.tildaz.plist",
     "~/Library/LaunchAgents/me.ensky0.tildaz.plist",
     "~/Library/Logs/tildaz",
   ]
